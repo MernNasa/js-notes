@@ -2290,3 +2290,3648 @@ Phase 2: Execution (Code Execution) Phase
    - Assigns the actual values to variables
    - Creates a new Function Execution Context whenever a function is called
 
+# What is Type Conversion in JavaScript?
+Type conversion is changing a value from one data type to another, for example a string to a number or a number to a string.
+
+JavaScript is a dynamically typed language, so values often change type. This can happen **manually** (by the developer) or **automatically** (by the JavaScript engine).
+
+## Types of Type Conversion
+
+1. Explicit Conversion (Type Casting)
+2. Implicit Conversion (Type Coercion)
+
+| Type | Also called | Done by |
+|---|---|---|
+| Explicit | Type Casting | Developer |
+| Implicit | Type Coercion | JavaScript engine |
+
+---
+
+## 1. Explicit Conversion (Type Casting)
+
+### Definition
+Type casting is when the developer **manually** converts a value from one type to another using built-in functions like `Number()`, `String()`, and `Boolean()`.
+
+**Note:** the original variable is not changed. A new value is returned.
+
+```js
+let a = "10";
+let b = Number(a);
+
+console.log(a);          // "10" (unchanged)
+console.log(b);          // 10
+console.log(typeof b);   // "number"
+```
+
+### 1.1 Convert to Number
+
+Functions: `Number()`, `parseInt()`, `parseFloat()`, unary `+`
+
+```js
+Number("42");        // 42
+Number("3.14");      // 3.14
+Number("");          // 0
+Number("abc");       // NaN
+Number(true);        // 1
+Number(false);       // 0
+Number(null);        // 0
+Number(undefined);   // NaN
+
+parseInt("12px");    // 12
+parseInt("3.9");     // 3
+parseFloat("3.14abc"); // 3.14
+
++"25";               // 25
+```
+
+### 1.2 Convert to String
+
+Functions: `String()`, `toString()`, template literal
+
+```js
+String(123);         // "123"
+String(true);        // "true"
+String(null);        // "null"
+String(undefined);   // "undefined"
+String([1, 2, 3]);   // "1,2,3"
+
+(123).toString();    // "123"
+`${50}`;             // "50"
+```
+
+### 1.3 Convert to Boolean
+
+Functions: `Boolean()`, `!!`
+
+```js
+Boolean(1);          // true
+Boolean("hello");    // true
+Boolean("");         // false
+Boolean(0);          // false
+Boolean(null);       // false
+Boolean([]);         // true
+
+!!"text";            // true
+```
+
+**Falsy values (only 8):** `false`, `0`, `-0`, `0n`, `""`, `null`, `undefined`, `NaN`
+
+Everything else is truthy, including `"0"`, `"false"`, `[]`, and `{}`.
+
+---
+
+## 2. Implicit Conversion (Type Coercion)
+
+### Definition
+Type coercion is when JavaScript **automatically** converts a value from one type to another during an operation. The developer does not ask for it.
+
+```js
+let result = "5" * 2;
+console.log(result);   // 10 (string "5" became number 5)
+```
+
+### 2.1 Coercion with `+` operator
+
+If one side is a string, `+` joins them (string concatenation).
+
+```js
+"5" + 2;        // "52"
+5 + "2";        // "52"
+5 + 2;          // 7
+1 + 2 + "3";    // "33"
+true + 1;       // 2
+null + 1;       // 1
+undefined + 1;  // NaN
+```
+
+### 2.2 Coercion with `-`, `*`, `/`, `%`
+
+These always convert to numbers.
+
+```js
+"10" - 5;       // 5
+"5" * "2";      // 10
+"10" / 2;       // 5
+"abc" - 1;      // NaN
+true * 5;       // 5
+```
+
+### 2.3 Coercion in conditions
+
+Values become `true` or `false` inside `if`, `while`, and `!`.
+
+```js
+if ("hello") console.log("runs");   // runs
+if (0) console.log("never");        // does not run
+if ([]) console.log("runs");        // runs (empty array is truthy)
+```
+
+### 2.4 Coercion with `==` (loose equality)
+
+`==` converts types before comparing. `===` does not.
+
+```js
+"1" == 1;            // true
+0 == false;          // true
+null == undefined;   // true
+"1" === 1;           // false
+```
+
+### 2.5 Coercion with comparison (`<`, `>`)
+
+```js
+"10" > 5;       // true (string becomes number)
+"10" < "9";     // true (both strings, compared as text)
+```
+
+---
+
+## Type Casting vs Type Coercion
+
+| Feature | Type Casting | Type Coercion |
+|---|---|---|
+| Also called | Explicit conversion | Implicit conversion |
+| Done by | Developer | JavaScript engine |
+| Control | Full control | No control |
+| Example | `Number("5")` | `"5" * 2` |
+| Readability | Clear | Can be confusing |
+
+```js
+// Type casting (manual)
+let x = Number("10") + 5;   // 15
+
+// Type coercion (automatic)
+let y = "10" - 5;           // 5
+let z = "10" + 5;           // "105"
+```
+
+---
+
+## Tricky Examples
+
+| Expression | Result | Reason |
+|---|---|---|
+| `"5" + 3` | `"53"` | `+` joins with a string |
+| `"5" - 3` | `2` | `-` converts to number |
+| `true + true` | `2` | `true` becomes 1 |
+| `[] + []` | `""` | Both become empty strings |
+| `null + 1` | `1` | `null` becomes 0 |
+| `undefined + 1` | `NaN` | `undefined` becomes `NaN` |
+| `null == 0` | `false` | `null` only equals `undefined` |
+| `"b" + "a" + +"a" + "a"` | `"baNaNa"` | `+"a"` is `NaN` |
+
+---
+
+## Best Practices
+
+- Use `===` instead of `==`.
+- Convert values manually with `Number()`, `String()`, `Boolean()`.
+- Input values from forms are always strings, so convert them before math.
+- Use `Number.isNaN()` to check for `NaN`.
+
+```js
+const age = "25";              // from an input field
+const nextAge = Number(age) + 1;   // 26, not "251"
+```
+
+## Interview Line
+
+> "Type conversion is changing a value from one type to another. It is explicit (type casting) when the developer converts using `Number()`, `String()`, or `Boolean()`, and implicit (type coercion) when JavaScript converts automatically, for example with `+`, `-`, or `==`. The `+` operator joins strings if either side is a string, while `-`, `*`, and `/` convert to numbers."
+
+
+# What is Rest Parameter and Spread Operator in JavaScript?
+Both use the same three dots `...` (introduced in ES6), but they do opposite jobs depending on where they are used.
+
+- **Rest parameter** collects many values into **one array**.
+- **Spread operator** expands one array, string, or object into **individual values**.
+
+| Feature | Rest | Spread |
+|---|---|---|
+| Symbol | `...` | `...` |
+| Job | Collects (many to one) | Expands (one to many) |
+| Used in | Function parameters, destructuring | Function calls, array literals, object literals |
+| Result | A real array | Individual values |
+
+---
+
+## 1. Rest Parameter
+
+### Definition
+The rest parameter lets a function accept **any number of arguments** and collects them into a real array.
+
+```js
+function sum(...numbers) {
+  console.log(numbers);   // [1, 2, 3, 4]
+  return numbers.reduce((total, n) => total + n, 0);
+}
+
+console.log(sum(1, 2, 3, 4));   // 10
+console.log(sum());             // 0 (numbers is an empty array)
+```
+
+### 1.1 Rest with Other Parameters
+
+Normal parameters get their values first. The rest parameter collects the remaining arguments.
+
+```js
+function info(name, age, ...hobbies) {
+  console.log(name);      // "Ravi"
+  console.log(age);       // 25
+  console.log(hobbies);   // ["cricket", "music", "coding"]
+}
+
+info("Ravi", 25, "cricket", "music", "coding");
+```
+
+### 1.2 Rules
+
+- Only **one** rest parameter is allowed in a function.
+- It must be the **last** parameter.
+- It is a **real array**, so `map`, `filter`, `reduce`, and so on work directly.
+- It is not counted in `function.length`.
+
+```js
+function wrong(...a, b) {}      // SyntaxError: rest parameter must be last
+function wrong2(...a, ...b) {}  // SyntaxError: only one rest parameter
+
+function test(a, b, ...rest) {}
+console.log(test.length);       // 2 (rest is not counted)
+```
+
+### 1.3 Rest in Array Destructuring
+
+Collects the remaining items into a new array.
+
+```js
+const [first, second, ...others] = [10, 20, 30, 40, 50];
+
+console.log(first);    // 10
+console.log(second);   // 20
+console.log(others);   // [30, 40, 50]
+```
+
+### 1.4 Rest in Object Destructuring
+
+Collects the remaining properties into a new object.
+
+```js
+const user = { id: 1, name: "Ravi", age: 25, city: "Bengaluru" };
+
+const { id, ...details } = user;
+
+console.log(id);        // 1
+console.log(details);   // { name: "Ravi", age: 25, city: "Bengaluru" }
+```
+
+**Note:** in destructuring, the rest element must also be last.
+
+### 1.5 Rest vs `arguments` Object
+
+| Feature | Rest parameter | `arguments` |
+|---|---|---|
+| Type | Real array | Array-like object |
+| Array methods (`map`, `filter`) | Yes | No (convert first) |
+| Works in arrow functions | Yes | No |
+| Can take only the remaining args | Yes | No (contains all) |
+| Recommended today | Yes | Avoid |
+
+```js
+function oldWay() {
+  console.log(arguments);          // Arguments object (array-like)
+  // arguments.map(...)            // TypeError
+}
+
+const newWay = (...args) => {
+  console.log(args);               // real array
+  return args.map(n => n * 2);
+};
+
+console.log(newWay(1, 2, 3));      // [2, 4, 6]
+```
+
+---
+
+## 2. Spread Operator
+
+### Definition
+The spread operator **expands** an iterable (array, string, Set, and so on) or an object into individual elements or properties.
+
+```js
+const nums = [1, 2, 3];
+console.log(...nums);   // 1 2 3  (same as console.log(1, 2, 3))
+```
+
+### 2.1 Spread in Function Calls
+
+Passes array items as separate arguments.
+
+```js
+const numbers = [5, 20, 10];
+
+console.log(Math.max(...numbers));   // 20
+console.log(Math.min(...numbers));   // 5
+
+function add(a, b, c) {
+  return a + b + c;
+}
+
+console.log(add(...[1, 2, 3]));      // 6
+```
+
+### 2.2 Spread with Arrays
+
+**Copy an array**
+
+```js
+const original = [1, 2, 3];
+const copy = [...original];
+
+copy.push(4);
+console.log(original);   // [1, 2, 3] (unchanged)
+console.log(copy);       // [1, 2, 3, 4]
+```
+
+**Merge arrays**
+
+```js
+const a = [1, 2];
+const b = [3, 4];
+
+console.log([...a, ...b]);        // [1, 2, 3, 4]
+console.log([0, ...a, 99, ...b]); // [0, 1, 2, 99, 3, 4]
+```
+
+**Add items without changing the original**
+
+```js
+const fruits = ["apple", "banana"];
+const updated = [...fruits, "mango"];
+
+console.log(fruits);    // ["apple", "banana"]
+console.log(updated);   // ["apple", "banana", "mango"]
+```
+
+**Push many items into an existing array**
+
+```js
+const list = [1, 2];
+list.push(...[3, 4, 5]);
+console.log(list);      // [1, 2, 3, 4, 5]
+```
+
+### 2.3 Spread with Strings and Other Iterables
+
+```js
+console.log([..."hello"]);              // ["h", "e", "l", "l", "o"]
+console.log([...new Set([1, 1, 2, 3])]);  // [1, 2, 3] (remove duplicates)
+console.log([...new Map([["a", 1]])]);  // [["a", 1]]
+```
+
+### 2.4 Spread with Objects
+
+**Copy an object**
+
+```js
+const user = { name: "Ravi", age: 25 };
+const copy = { ...user };
+
+copy.age = 30;
+console.log(user.age);   // 25 (unchanged)
+```
+
+**Merge objects (later values override earlier ones)**
+
+```js
+const defaults = { theme: "light", lang: "en" };
+const settings = { theme: "dark" };
+
+const final = { ...defaults, ...settings };
+console.log(final);   // { theme: "dark", lang: "en" }
+```
+
+**Update one property without mutating** (common in React state)
+
+```js
+const state = { name: "Ravi", age: 25 };
+const newState = { ...state, age: 26 };
+
+console.log(state);      // { name: "Ravi", age: 25 }
+console.log(newState);   // { name: "Ravi", age: 26 }
+```
+
+**Add a new property**
+
+```js
+const person = { name: "Anu" };
+console.log({ ...person, city: "Chennai" });   // { name: "Anu", city: "Chennai" }
+```
+
+### 2.5 Spread Works Only on Iterables (Arrays) and Objects
+
+| Where | What can be spread |
+|---|---|
+| Function call `fn(...x)` | Iterables only (array, string, Set, Map) |
+| Array literal `[...x]` | Iterables only |
+| Object literal `{...x}` | Any object (own enumerable properties) |
+
+```js
+const obj = { a: 1 };
+
+console.log({ ...obj });    // { a: 1 }
+// console.log([...obj]);   // TypeError: obj is not iterable
+
+console.log({ ...null });        // {} (no error)
+console.log({ ...undefined });   // {} (no error)
+// console.log([...null]);       // TypeError
+```
+
+---
+
+## 3. Shallow Copy Warning
+
+Spread makes a **shallow copy**. Only the first level is copied. Nested objects and arrays are still **shared** by reference.
+
+```js
+const user = { name: "Ravi", address: { city: "Bengaluru" } };
+const copy = { ...user };
+
+copy.address.city = "Chennai";
+
+console.log(user.address.city);   // "Chennai" (original also changed)
+```
+
+For a deep copy, use `structuredClone(user)`.
+
+```js
+const deep = structuredClone(user);
+deep.address.city = "Delhi";
+console.log(user.address.city);   // "Chennai" (unchanged)
+```
+
+---
+
+## Rest vs Spread
+
+| Feature | Rest Parameter | Spread Operator |
+|---|---|---|
+| Purpose | Collects values into an array | Expands values out of an array or object |
+| Position | Left side (parameters, destructuring target) | Right side (function call, array or object literal) |
+| Example | `function f(...args) {}` | `f(...arr)` |
+| Destructuring | `const [a, ...rest] = arr` | Not used |
+| Output | Always an array (or object in object destructuring) | Individual values |
+
+**Easy trick:**
+
+- `...` in a **definition** (parameters, destructuring) is **rest**.
+- `...` in a **usage** (calling, creating an array or object) is **spread**.
+
+```js
+function greet(...names) {            // rest: collects arguments
+  console.log(names);
+}
+
+const people = ["Ravi", "Anu"];
+greet(...people);                     // spread: expands the array
+```
+
+---
+
+## Tricky Examples
+
+| Expression | Result | Reason |
+|---|---|---|
+| `[...[1, 2], ...[3]]` | `[1, 2, 3]` | Spread merges arrays |
+| `[..."abc"]` | `["a", "b", "c"]` | Strings are iterable |
+| `{ ..."ab" }` | `{ 0: "a", 1: "b" }` | Object spread uses indexes as keys |
+| `{ ...[10, 20] }` | `{ 0: 10, 1: 20 }` | Array indexes become keys |
+| `{ a: 1, ...{ a: 2 } }` | `{ a: 2 }` | Later value wins |
+| `{ ...{ a: 2 }, a: 1 }` | `{ a: 1 }` | Later value wins |
+| `[...null]` | `TypeError` | `null` is not iterable |
+| `{ ...null }` | `{}` | Ignored in object spread |
+| `Math.max(...[])` | `-Infinity` | `Math.max()` with no arguments |
+
+---
+
+## Common Mistakes
+
+- Putting the rest parameter anywhere except last.
+- Using more than one rest parameter.
+- Thinking spread makes a deep copy. It is only shallow.
+- Spreading a plain object into an array: `[...obj]` throws `TypeError`.
+- Confusing rest and spread because both use `...`.
+- Spreading a huge array into a function call (for example `Math.max(...hugeArray)`), which can cause a `RangeError` because of too many arguments.
+
+---
+
+## Best Practices
+
+- Use rest parameters instead of the `arguments` object.
+- Use spread to copy or merge arrays and objects without changing the originals.
+- Use `structuredClone()` when you need a deep copy.
+- Put default values first in an object merge, and overrides after.
+
+```js
+const config = { ...defaults, ...userSettings };   // user settings override defaults
+```
+
+## Interview Line
+
+> "Both rest and spread use `...`. The rest parameter collects the remaining arguments or elements into a real array, and it must be the last parameter. The spread operator does the opposite and expands an iterable or object into individual values, which is useful for copying, merging, and passing arguments. Spread makes only a shallow copy, so nested objects are still shared."
+
+
+# What is Destructuring in JavaScript?
+Destructuring (introduced in ES6) is a shorthand syntax that **unpacks** values from arrays or properties from objects into separate variables, in a single line.
+
+Without destructuring:
+
+```js
+const user = { name: "Ravi", age: 25 };
+
+const name = user.name;
+const age = user.age;
+```
+
+With destructuring:
+
+```js
+const { name, age } = user;
+```
+
+### Types of Destructuring
+
+1. Array Destructuring (uses `[ ]`, based on **position**)
+2. Object Destructuring (uses `{ }`, based on **property name**)
+
+| Feature | Array Destructuring | Object Destructuring |
+|---|---|---|
+| Brackets | `[ ]` | `{ }` |
+| Matches by | Position (index) | Property name (key) |
+| Order matters | Yes | No |
+| Skip items | Yes, using commas | Just leave the property out |
+| Rename variable | Any name directly | Use `key: newName` |
+
+---
+
+## 1. Array Destructuring
+
+### Definition
+Array destructuring unpacks values from an array (or any iterable) into variables, **based on their position**.
+
+```js
+const colors = ["red", "green", "blue"];
+
+const [first, second, third] = colors;
+
+console.log(first);    // "red"
+console.log(second);   // "green"
+console.log(third);    // "blue"
+```
+
+### 1.1 Skip Items
+
+Leave an empty space between commas to skip a value.
+
+```js
+const [a, , c] = [10, 20, 30];
+
+console.log(a);   // 10
+console.log(c);   // 30
+```
+
+### 1.2 Default Values
+
+A default is used only when the value is `undefined`.
+
+```js
+const [x = 1, y = 2, z = 3] = [10, 20];
+
+console.log(x);   // 10
+console.log(y);   // 20
+console.log(z);   // 3 (default used)
+```
+
+```js
+const [p = 5] = [null];
+console.log(p);   // null (default is NOT used for null)
+```
+
+### 1.3 Rest in Array Destructuring
+
+Collects the remaining items into a new array. It must be last.
+
+```js
+const [first, ...others] = [1, 2, 3, 4, 5];
+
+console.log(first);    // 1
+console.log(others);   // [2, 3, 4, 5]
+```
+
+### 1.4 Swap Variables
+
+```js
+let a = 1;
+let b = 2;
+
+[a, b] = [b, a];
+
+console.log(a);   // 2
+console.log(b);   // 1
+```
+
+### 1.5 Nested Array Destructuring
+
+```js
+const [a, [b, c], d] = [1, [2, 3], 4];
+
+console.log(a, b, c, d);   // 1 2 3 4
+```
+
+### 1.6 Destructuring Function Return Values
+
+```js
+function getRange() {
+  return [1, 100];
+}
+
+const [min, max] = getRange();
+
+console.log(min);   // 1
+console.log(max);   // 100
+```
+
+### 1.7 Destructuring Other Iterables
+
+```js
+const [h, e] = "hello";
+console.log(h, e);   // "h" "e"
+
+const [first] = new Set([7, 8, 9]);
+console.log(first);  // 7
+```
+
+### 1.8 Fewer or More Values
+
+```js
+const [a, b, c] = [1, 2];
+console.log(c);      // undefined (no value available)
+
+const [x] = [1, 2, 3];
+console.log(x);      // 1 (extra values are ignored)
+```
+
+---
+
+## 2. Object Destructuring
+
+### Definition
+Object destructuring unpacks properties from an object into variables, **based on the property name**. Order does not matter.
+
+```js
+const user = { name: "Ravi", age: 25, city: "Bengaluru" };
+
+const { name, age } = user;
+
+console.log(name);   // "Ravi"
+console.log(age);    // 25
+```
+
+### 2.1 Rename Variables
+
+Syntax: `{ key: newName }`
+
+```js
+const user = { name: "Ravi", age: 25 };
+
+const { name: userName, age: userAge } = user;
+
+console.log(userName);   // "Ravi"
+console.log(userAge);    // 25
+// console.log(name);    // ReferenceError (name is not a variable)
+```
+
+### 2.2 Default Values
+
+Used only when the property is `undefined`.
+
+```js
+const user = { name: "Ravi" };
+
+const { name, age = 18, city = "Unknown" } = user;
+
+console.log(age);    // 18
+console.log(city);   // "Unknown"
+```
+
+### 2.3 Rename and Default Together
+
+```js
+const user = { name: "Ravi" };
+
+const { age: userAge = 18 } = user;
+
+console.log(userAge);   // 18
+```
+
+### 2.4 Rest in Object Destructuring
+
+Collects the remaining properties into a new object. It must be last.
+
+```js
+const user = { id: 1, name: "Ravi", age: 25 };
+
+const { id, ...details } = user;
+
+console.log(id);        // 1
+console.log(details);   // { name: "Ravi", age: 25 }
+```
+
+### 2.5 Nested Object Destructuring
+
+```js
+const user = {
+  name: "Ravi",
+  address: { city: "Bengaluru", pin: 560001 }
+};
+
+const { address: { city, pin } } = user;
+
+console.log(city);      // "Bengaluru"
+console.log(pin);       // 560001
+// console.log(address); // ReferenceError (address is not a variable)
+```
+
+To get both the parent and the child:
+
+```js
+const { address, address: { city } } = user;
+```
+
+### 2.6 Computed Property Names
+
+```js
+const key = "name";
+const { [key]: value } = { name: "Ravi" };
+
+console.log(value);   // "Ravi"
+```
+
+### 2.7 Assign to Existing Variables
+
+Wrap the statement in parentheses, otherwise `{` is treated as a block.
+
+```js
+let name, age;
+
+({ name, age } = { name: "Ravi", age: 25 });
+
+console.log(name, age);   // "Ravi" 25
+```
+
+### 2.8 Missing Properties
+
+```js
+const { email } = { name: "Ravi" };
+console.log(email);   // undefined
+```
+
+---
+
+## 3. Destructuring in Function Parameters
+
+Very common with objects. Pass one object instead of many arguments.
+
+```js
+function showUser({ name, age = 18 }) {
+  console.log(`${name} is ${age}`);
+}
+
+showUser({ name: "Ravi", age: 25 });   // Ravi is 25
+showUser({ name: "Anu" });             // Anu is 18
+```
+
+Give the whole parameter a default to avoid an error when nothing is passed.
+
+```js
+function setup({ theme = "light", lang = "en" } = {}) {
+  console.log(theme, lang);
+}
+
+setup();                    // light en
+setup({ theme: "dark" });   // dark en
+```
+
+With arrays:
+
+```js
+function sum([a, b]) {
+  return a + b;
+}
+
+console.log(sum([5, 10]));   // 15
+```
+
+---
+
+## 4. Destructuring in Loops
+
+```js
+const users = [
+  { name: "Ravi", age: 25 },
+  { name: "Anu", age: 22 }
+];
+
+for (const { name, age } of users) {
+  console.log(name, age);
+}
+// Ravi 25
+// Anu 22
+```
+
+```js
+const entries = Object.entries({ a: 1, b: 2 });
+
+for (const [key, value] of entries) {
+  console.log(key, value);
+}
+// a 1
+// b 2
+```
+
+```js
+const map = new Map([["x", 10], ["y", 20]]);
+
+for (const [key, value] of map) {
+  console.log(key, value);
+}
+```
+
+---
+
+## 5. Real-World Use Cases
+
+```js
+// React useState (array destructuring)
+const [count, setCount] = useState(0);
+
+// Props in a component (object destructuring)
+function Card({ title, price }) {}
+
+// Import from a module (similar syntax, but not real destructuring)
+import { useState } from "react";
+
+// Extract values from an API response
+const { data, status } = await fetchUsers();
+
+// Regex match result
+const [, year, month] = "2026-12".match(/(\d+)-(\d+)/);
+```
+
+---
+
+## Array vs Object Destructuring
+
+| Feature | Array | Object |
+|---|---|---|
+| Syntax | `const [a, b] = arr` | `const { a, b } = obj` |
+| Based on | Position | Property name |
+| Rename | Any variable name | `{ key: newName }` |
+| Skip | `[a, , c]` | Just don't list it |
+| Default | `[a = 1]` | `{ a = 1 }` |
+| Rest | `[a, ...rest]` (array) | `{ a, ...rest }` (object) |
+| Works on | Any iterable | Any object (and primitives) |
+| Swap variables | Yes | No |
+
+---
+
+## Shallow Copy Warning
+
+Destructuring copies **references** for nested objects, not new copies.
+
+```js
+const user = { name: "Ravi", address: { city: "Bengaluru" } };
+const { address } = user;
+
+address.city = "Chennai";
+
+console.log(user.address.city);   // "Chennai" (same object)
+```
+
+---
+
+## Tricky Examples
+
+| Expression | Result | Reason |
+|---|---|---|
+| `const [a] = []` | `a` is `undefined` | No value at index 0 |
+| `const [a = 5] = [undefined]` | `a` is `5` | Default used for `undefined` |
+| `const [a = 5] = [null]` | `a` is `null` | Default not used for `null` |
+| `const { a } = {}` | `a` is `undefined` | Property missing |
+| `const { a } = null` | `TypeError` | Cannot destructure `null` |
+| `const { a } = undefined` | `TypeError` | Cannot destructure `undefined` |
+| `const [a] = {}` | `TypeError` | Object is not iterable |
+| `const { length } = "hello"` | `5` | Strings have properties |
+| `const [a, b] = "hi"` | `"h"`, `"i"` | Strings are iterable |
+| `{ a } = obj;` | `SyntaxError` | `{` starts a block, use `({ a } = obj);` |
+
+---
+
+## Common Mistakes
+
+- Using `[ ]` for objects or `{ }` for arrays.
+- Expecting order to matter in object destructuring. It does not.
+- Forgetting parentheses when assigning to existing variables: `({ a } = obj)`.
+- Destructuring `null` or `undefined`, which throws `TypeError`. Use a default: `const { a } = obj ?? {}`.
+- Expecting defaults to work for `null`. They work only for `undefined`.
+- Thinking nested destructuring creates a variable for the parent (`address`).
+- Forgetting a default for the whole parameter: `function f({ a }) {}` throws if called as `f()`.
+- Thinking destructuring makes a deep copy. It does not.
+
+---
+
+## Best Practices
+
+- Use object destructuring for function parameters with many options.
+- Give default values to avoid `undefined`.
+- Use array destructuring for fixed-order values (tuples, `useState`, `Object.entries`).
+- Rename variables to avoid name clashes: `{ name: userName }`.
+- Do not go too deep with nested destructuring. It hurts readability.
+- Use `const` unless you need to reassign the variable.
+
+```js
+// Good: clear and short
+const { name, email } = user;
+
+// Too deep: hard to read
+const { a: { b: { c: { d } } } } = obj;
+```
+
+## Interview Line
+
+> "Destructuring is an ES6 syntax that unpacks values from arrays or properties from objects into variables. Array destructuring uses `[ ]` and works by position, so order matters, while object destructuring uses `{ }` and works by property name, so order does not matter. Both support default values, which apply only for `undefined`, and the rest syntax. Objects can also be renamed with `{ key: newName }`. Destructuring `null` or `undefined` throws a `TypeError`, and it copies references, not deep copies."
+
+
+# What is `this` in JavaScript?
+`this` is a special keyword that refers to the **object that is executing the current code**. Its value is **not fixed when the function is written**. It is decided by **how the function is called** (the call site).
+
+The only exception is the **arrow function**, which has no `this` of its own and uses the `this` of the surrounding scope (lexical `this`).
+
+```js
+const user = {
+  name: "Ravi",
+  greet() {
+    console.log(this.name);
+  }
+};
+
+user.greet();   // "Ravi" (called by user, so this = user)
+```
+
+### Ways `this` Gets Its Value
+
+1. Global Context
+2. Function Call (Default Binding)
+3. Method Call (Implicit Binding)
+4. `call`, `apply`, `bind` (Explicit Binding)
+5. `new` (Constructor Binding)
+6. Arrow Functions (Lexical `this`)
+
+| Binding | How it is called | Value of `this` |
+|---|---|---|
+| Default | `fn()` | `globalThis` (sloppy mode) or `undefined` (strict mode) |
+| Implicit | `obj.fn()` | `obj` |
+| Explicit | `fn.call(obj)` / `apply` / `bind` | `obj` (the one you pass) |
+| New | `new Fn()` | The newly created object |
+| Arrow | `() => {}` | `this` of the outer scope |
+
+**Easy trick:** look at the **left side of the dot** at the call site. `obj.fn()` means `this` is `obj`. No dot means default binding.
+
+---
+
+## 1. `this` in Global Context
+
+| Environment | Value of `this` at top level |
+|---|---|
+| Browser (classic script) | `window` |
+| Browser (ES module) | `undefined` |
+| Node.js (CommonJS file) | `module.exports` (an empty object `{}`) |
+
+```js
+console.log(this === window);   // true in a browser classic script
+```
+
+---
+
+## 2. `this` in a Normal Function (Default Binding)
+
+When a function is called on its own, `this` is the global object in sloppy mode and `undefined` in strict mode.
+
+```js
+function show() {
+  console.log(this);
+}
+
+show();   // window (sloppy mode)
+```
+
+```js
+"use strict";
+
+function show() {
+  console.log(this);
+}
+
+show();   // undefined (strict mode)
+```
+
+**Note:** ES modules and class bodies are always in strict mode.
+
+---
+
+## 3. `this` in a Method (Implicit Binding)
+
+When a function is called as `object.method()`, `this` is that object.
+
+```js
+const user = {
+  name: "Ravi",
+  age: 25,
+  info() {
+    console.log(this.name, this.age);
+  }
+};
+
+user.info();   // "Ravi" 25
+```
+
+**Nested objects:** `this` is the object **directly before the last dot**.
+
+```js
+const company = {
+  name: "ABC",
+  team: {
+    name: "Frontend",
+    show() {
+      console.log(this.name);
+    }
+  }
+};
+
+company.team.show();   // "Frontend" (this = team, not company)
+```
+
+---
+
+## 4. Losing `this`
+
+If you take a method out of its object, `this` is no longer the object.
+
+```js
+const user = {
+  name: "Ravi",
+  greet() {
+    console.log(this.name);
+  }
+};
+
+const fn = user.greet;   // only the function is copied
+fn();                    // undefined (this is window or undefined)
+```
+
+**Common places where `this` is lost:**
+
+```js
+// 1. Passing a method as a callback
+setTimeout(user.greet, 1000);        // this is lost
+
+// 2. Assigning a method to a variable
+const g = user.greet;
+g();                                 // this is lost
+
+// 3. Passing to array methods
+[1, 2].forEach(user.greet);          // this is lost
+
+// 4. Event listener references
+button.addEventListener("click", user.greet);   // this = button, not user
+```
+
+**Fixes:**
+
+```js
+// Fix 1: wrap in an arrow function
+setTimeout(() => user.greet(), 1000);
+
+// Fix 2: bind
+setTimeout(user.greet.bind(user), 1000);
+
+// Fix 3: thisArg (some array methods accept it)
+[1, 2].forEach(user.greet, user);
+```
+
+---
+
+## 5. Explicit Binding: `call`, `apply`, `bind`
+
+These three let you **choose** the value of `this`.
+
+```js
+function intro(city, country) {
+  console.log(`${this.name} from ${city}, ${country}`);
+}
+
+const user = { name: "Ravi" };
+```
+
+### 5.1 `call(thisArg, arg1, arg2, ...)`
+
+Calls the function **immediately**. Arguments are passed one by one.
+
+```js
+intro.call(user, "Bengaluru", "India");   // Ravi from Bengaluru, India
+```
+
+### 5.2 `apply(thisArg, [args])`
+
+Calls the function **immediately**. Arguments are passed as an **array**.
+
+```js
+intro.apply(user, ["Bengaluru", "India"]);   // Ravi from Bengaluru, India
+```
+
+### 5.3 `bind(thisArg, arg1, ...)`
+
+Does **not** call the function. It returns a **new function** with `this` fixed.
+
+```js
+const bound = intro.bind(user, "Bengaluru");
+
+bound("India");   // Ravi from Bengaluru, India
+```
+
+| Feature | `call` | `apply` | `bind` |
+|---|---|---|---|
+| Runs immediately | Yes | Yes | No (returns a new function) |
+| Arguments | Separate values | One array | Separate values (can be partial) |
+| Returns | Function result | Function result | A new bound function |
+| Use case | Borrow a method | Borrow a method with an array of args | Fix `this` for later (callbacks) |
+
+**Method borrowing:**
+
+```js
+const person1 = { name: "Ravi", hello() { return "Hi " + this.name; } };
+const person2 = { name: "Anu" };
+
+console.log(person1.hello.call(person2));   // "Hi Anu"
+```
+
+**Rules for `bind`:**
+
+- A bound function cannot be re-bound. A second `bind`, `call`, or `apply` will not change its `this`.
+- `new` on a bound function still creates a new object and overrides the bound `this`.
+
+```js
+function show() { console.log(this.name); }
+
+const a = show.bind({ name: "A" });
+const b = a.bind({ name: "B" });
+
+b();   // "A" (first bind wins)
+```
+
+---
+
+## 6. `this` with `new` (Constructor Binding)
+
+When a function is called with `new`, JavaScript:
+
+1. Creates a new empty object.
+2. Sets `this` to that new object.
+3. Runs the function body.
+4. Returns `this` automatically (unless the function returns another object).
+
+```js
+function Person(name, age) {
+  this.name = name;
+  this.age = age;
+}
+
+const p = new Person("Ravi", 25);
+
+console.log(p.name);   // "Ravi"
+console.log(p.age);    // 25
+```
+
+Calling a constructor **without** `new` is a common mistake.
+
+```js
+const p2 = Person("Anu", 22);   // this = window (sloppy) or undefined (strict)
+console.log(p2);                // undefined
+```
+
+---
+
+## 7. `this` in Arrow Functions (Lexical `this`)
+
+Arrow functions do **not** have their own `this`. They take `this` from the place where they are **written**. It cannot be changed with `call`, `apply`, or `bind`.
+
+```js
+const user = {
+  name: "Ravi",
+  greet() {
+    const inner = () => {
+      console.log(this.name);   // this comes from greet()
+    };
+    inner();
+  }
+};
+
+user.greet();   // "Ravi"
+```
+
+**Fixing a lost `this` inside a callback:**
+
+```js
+const timer = {
+  seconds: 0,
+  start() {
+    setInterval(() => {
+      this.seconds++;           // this = timer
+      console.log(this.seconds);
+    }, 1000);
+  }
+};
+```
+
+```js
+// With a normal function, this is lost
+const timer2 = {
+  seconds: 0,
+  start() {
+    setInterval(function () {
+      this.seconds++;           // this is window or undefined, not timer2
+    }, 1000);
+  }
+};
+```
+
+### Arrow function as an object method (mistake)
+
+```js
+const user = {
+  name: "Ravi",
+  greet: () => {
+    console.log(this.name);   // this is NOT user
+  }
+};
+
+user.greet();   // undefined (this is the outer scope, not the object)
+```
+
+**Do not use arrow functions for:**
+
+- Object methods
+- Constructors (`new` on an arrow function throws `TypeError`)
+- Prototype methods
+- Event handlers when you need `this` to be the element
+
+| Feature | Normal function | Arrow function |
+|---|---|---|
+| Own `this` | Yes (depends on the call) | No (uses outer `this`) |
+| `call` / `apply` / `bind` change `this` | Yes | No |
+| Can be used with `new` | Yes | No |
+| Own `arguments` object | Yes | No |
+
+---
+
+## 8. `this` in Event Handlers
+
+In a normal function handler, `this` is the element that received the event (same as `event.currentTarget`).
+
+```js
+button.addEventListener("click", function () {
+  console.log(this);   // the button element
+});
+```
+
+```js
+button.addEventListener("click", () => {
+  console.log(this);   // NOT the button, this is the outer scope (window in a script)
+});
+```
+
+---
+
+## 9. `this` in Classes
+
+Inside class methods, `this` is the instance, if the method is called on it.
+
+```js
+class User {
+  constructor(name) {
+    this.name = name;
+  }
+
+  greet() {
+    console.log(this.name);
+  }
+}
+
+const u = new User("Ravi");
+u.greet();   // "Ravi"
+
+const fn = u.greet;
+fn();        // TypeError: Cannot read properties of undefined (class code is strict)
+```
+
+**Fix 1: bind in the constructor**
+
+```js
+class User {
+  constructor(name) {
+    this.name = name;
+    this.greet = this.greet.bind(this);
+  }
+
+  greet() {
+    console.log(this.name);
+  }
+}
+```
+
+**Fix 2: arrow function as a class field**
+
+```js
+class User {
+  name = "Ravi";
+
+  greet = () => {
+    console.log(this.name);   // always the instance
+  };
+}
+
+const { greet } = new User();
+greet();   // "Ravi"
+```
+
+---
+
+## 10. Priority of `this` Binding
+
+When more than one rule applies, this is the order (highest first):
+
+1. `new` binding
+2. Explicit binding (`call`, `apply`, `bind`)
+3. Implicit binding (`obj.method()`)
+4. Default binding (global or `undefined`)
+
+Arrow functions ignore all of these and use the outer `this`.
+
+```js
+function show() { console.log(this.name); }
+
+const obj1 = { name: "obj1", show };
+const obj2 = { name: "obj2" };
+
+obj1.show();            // "obj1" (implicit)
+obj1.show.call(obj2);   // "obj2" (explicit beats implicit)
+```
+
+---
+
+## `this` Cheat Sheet
+
+| Code | `this` is |
+|---|---|
+| `console.log(this)` at top level (browser script) | `window` |
+| `fn()` | `window` (sloppy) / `undefined` (strict) |
+| `obj.fn()` | `obj` |
+| `fn.call(obj)` | `obj` |
+| `fn.bind(obj)()` | `obj` |
+| `new Fn()` | The new object |
+| `() => this` | Outer scope's `this` |
+| Normal function event handler | The element |
+| Class method called on instance | The instance |
+| `setTimeout(function () {})` | `window` (sloppy) / `undefined` (strict), in browsers |
+
+---
+
+## Tricky Examples
+
+| Code | Result | Reason |
+|---|---|---|
+| `const f = obj.method; f()` | `this` lost | No object before the call |
+| `(obj.method)()` | `this` is `obj` | Parentheses alone do not change the reference |
+| `(0, obj.method)()` | `this` lost | The comma operator returns the plain function |
+| `obj.method.call(null)` | Global (sloppy) / `null` (strict) | `null` is used as is in strict mode |
+| `new (() => {})` | `TypeError` | Arrow functions are not constructors |
+| `bound.call(other)` | Still the bound object | `bind` cannot be overridden |
+| `[1, 2].map(function () { return this; })` | Global / `undefined` | No `thisArg` passed |
+| `[1, 2].map(function () { return this; }, obj)` | `obj` | `thisArg` is the second argument |
+| `[1, 2].map(() => this)` | Outer `this` | Arrow function |
+
+```js
+const obj = {
+  name: "Ravi",
+  method() { return this?.name; }
+};
+
+console.log(obj.method());        // "Ravi"
+console.log((obj.method)());      // "Ravi"
+console.log((0, obj.method)());   // undefined
+```
+
+---
+
+## Common Mistakes
+
+- Thinking `this` depends on where a function is **written**. It depends on how it is **called** (except for arrow functions).
+- Using an arrow function as an object method and expecting `this` to be the object.
+- Passing `obj.method` as a callback and losing `this`.
+- Forgetting `new` when calling a constructor function.
+- Expecting `this` inside a nested normal function to be the outer object.
+- Using `this` inside an arrow function with `call` or `bind` and expecting it to change.
+- Assuming `this` is always `window`. It can be `undefined` in strict mode, modules, and classes.
+
+---
+
+## Best Practices
+
+- Use arrow functions for callbacks inside methods (`setTimeout`, `map`, `forEach`).
+- Use normal functions or method shorthand for object methods.
+- Use `bind` or arrow class fields when passing class methods as callbacks.
+- Use `"use strict"` (or ES modules) so a lost `this` fails loudly with `undefined` instead of silently using `window`.
+- Avoid relying on `this` in standalone functions. Pass values as parameters instead.
+
+## Interview Line
+
+> "`this` refers to the object that is executing the current code, and its value is decided by how a function is called, not where it is written. With `obj.method()` it is `obj`, with a plain call it is the global object in sloppy mode and `undefined` in strict mode, with `call`, `apply`, or `bind` it is the object I pass, and with `new` it is the newly created object. Arrow functions have no `this` of their own and use the `this` of the enclosing scope, so `call`, `apply`, and `bind` cannot change it. The priority is `new`, then explicit binding, then implicit binding, then default binding."
+
+
+# What are `call`, `apply`, and `bind` in JavaScript?
+`call`, `apply`, and `bind` are built-in methods available on **every function**. They let you **manually set the value of `this`** when running a function. This is called **explicit binding**.
+
+```js
+function intro() {
+  console.log(this.name);
+}
+
+const user = { name: "Ravi" };
+
+intro.call(user);    // "Ravi"
+intro.apply(user);   // "Ravi"
+intro.bind(user)();  // "Ravi"
+```
+
+### Why do we need them?
+
+1. To **borrow a method** from one object and use it on another.
+2. To **fix a lost `this`** (callbacks, timers, event handlers).
+3. To **pass arguments** in different ways (separately or as an array).
+4. To **reuse one function** with many different objects.
+
+| Method | Runs immediately? | Arguments | Returns |
+|---|---|---|---|
+| `call` | Yes | Separate values | Function result |
+| `apply` | Yes | One array | Function result |
+| `bind` | No | Separate values (can be partial) | A new function |
+
+**Easy trick:**
+
+- **C**all = **C**omma separated arguments
+- **A**pply = **A**rray of arguments
+- **B**ind = **B**ack later (returns a function to call later)
+
+---
+
+## 1. `call()`
+
+### Definition
+`call` runs the function **immediately** with a chosen `this`. Arguments are passed **one by one**.
+
+**Syntax:** `function.call(thisArg, arg1, arg2, ...)`
+
+```js
+function intro(city, country) {
+  console.log(`${this.name} from ${city}, ${country}`);
+}
+
+const user = { name: "Ravi" };
+
+intro.call(user, "Bengaluru", "India");   // Ravi from Bengaluru, India
+```
+
+### 1.1 Method Borrowing
+
+```js
+const person1 = {
+  name: "Ravi",
+  hello() {
+    return "Hi " + this.name;
+  }
+};
+
+const person2 = { name: "Anu" };
+
+console.log(person1.hello.call(person2));   // "Hi Anu"
+```
+
+### 1.2 Reuse a Function for Many Objects
+
+```js
+function showAge() {
+  console.log(`${this.name} is ${this.age}`);
+}
+
+showAge.call({ name: "Ravi", age: 25 });   // Ravi is 25
+showAge.call({ name: "Anu", age: 22 });    // Anu is 22
+```
+
+### 1.3 Constructor Chaining (older style)
+
+```js
+function Person(name) {
+  this.name = name;
+}
+
+function Student(name, grade) {
+  Person.call(this, name);   // reuse the Person constructor
+  this.grade = grade;
+}
+
+const s = new Student("Ravi", 10);
+console.log(s.name, s.grade);   // "Ravi" 10
+```
+
+### 1.4 Using Array Methods on Array-like Objects
+
+```js
+function list() {
+  return Array.prototype.map.call(arguments, n => n * 2);
+}
+
+console.log(list(1, 2, 3));   // [2, 4, 6]
+```
+
+---
+
+## 2. `apply()`
+
+### Definition
+`apply` is the same as `call`, but arguments are passed as **one array**.
+
+**Syntax:** `function.apply(thisArg, [arg1, arg2, ...])`
+
+```js
+function intro(city, country) {
+  console.log(`${this.name} from ${city}, ${country}`);
+}
+
+const user = { name: "Ravi" };
+
+intro.apply(user, ["Bengaluru", "India"]);   // Ravi from Bengaluru, India
+```
+
+### 2.1 Find Max or Min of an Array
+
+```js
+const numbers = [5, 20, 10];
+
+console.log(Math.max.apply(null, numbers));   // 20
+console.log(Math.min.apply(null, numbers));   // 5
+
+// Modern way
+console.log(Math.max(...numbers));            // 20
+```
+
+### 2.2 Merge Arrays
+
+```js
+const a = [1, 2];
+const b = [3, 4];
+
+a.push.apply(a, b);
+console.log(a);   // [1, 2, 3, 4]
+```
+
+**Note:** `null` is passed as `thisArg` when the function does not use `this`.
+
+---
+
+## 3. `bind()`
+
+### Definition
+`bind` does **not** run the function. It returns a **new function** with `this` (and optionally some arguments) permanently fixed.
+
+**Syntax:** `const newFn = function.bind(thisArg, arg1, arg2, ...)`
+
+```js
+function intro(city, country) {
+  console.log(`${this.name} from ${city}, ${country}`);
+}
+
+const user = { name: "Ravi" };
+
+const bound = intro.bind(user, "Bengaluru");
+
+bound("India");   // Ravi from Bengaluru, India
+```
+
+### 3.1 Fix a Lost `this`
+
+```js
+const user = {
+  name: "Ravi",
+  greet() {
+    console.log(this.name);
+  }
+};
+
+setTimeout(user.greet, 1000);               // undefined (this lost)
+setTimeout(user.greet.bind(user), 1000);    // "Ravi"
+```
+
+### 3.2 Partial Application (preset arguments)
+
+```js
+function multiply(a, b) {
+  return a * b;
+}
+
+const double = multiply.bind(null, 2);
+const triple = multiply.bind(null, 3);
+
+console.log(double(5));   // 10
+console.log(triple(5));   // 15
+```
+
+### 3.3 Event Handlers and Classes
+
+```js
+class Counter {
+  constructor() {
+    this.count = 0;
+    this.increment = this.increment.bind(this);
+  }
+
+  increment() {
+    this.count++;
+    console.log(this.count);
+  }
+}
+
+const c = new Counter();
+button.addEventListener("click", c.increment);   // this stays c
+```
+
+### 3.4 Rules of `bind`
+
+- A bound function **cannot be re-bound**. The first `bind` wins.
+- `call` and `apply` cannot change the `this` of a bound function.
+- Bound functions can still be used with `new`, and then `new` overrides the bound `this`.
+
+```js
+function show() {
+  console.log(this.name);
+}
+
+const a = show.bind({ name: "A" });
+const b = a.bind({ name: "B" });
+
+b();                         // "A" (first bind wins)
+a.call({ name: "C" });       // "A" (call cannot override)
+```
+
+---
+
+## `call` vs `apply` vs `bind`
+
+| Feature | `call` | `apply` | `bind` |
+|---|---|---|---|
+| Runs immediately | Yes | Yes | No |
+| Returns | Function result | Function result | New function |
+| Arguments | `a, b, c` | `[a, b, c]` | `a, b, c` (partial allowed) |
+| Changes original function | No | No | No |
+| Best for | One-time call with a chosen `this` | Arguments already in an array | Callbacks, events, reuse later |
+| Syntax | `fn.call(obj, 1, 2)` | `fn.apply(obj, [1, 2])` | `fn.bind(obj, 1, 2)` |
+
+```js
+function add(a, b) {
+  return this.base + a + b;
+}
+
+const obj = { base: 10 };
+
+console.log(add.call(obj, 1, 2));      // 13
+console.log(add.apply(obj, [1, 2]));   // 13
+
+const fn = add.bind(obj, 1, 2);
+console.log(fn());                     // 13
+```
+
+---
+
+## What if `thisArg` is `null` or `undefined`?
+
+| Mode | `this` becomes |
+|---|---|
+| Sloppy mode | `globalThis` (`window` in browsers) |
+| Strict mode | `null` or `undefined` (used as is) |
+
+Primitive values passed as `thisArg` are wrapped in sloppy mode (`5` becomes `Number` object) and kept as they are in strict mode.
+
+---
+
+## Arrow Functions Ignore `call`, `apply`, `bind`
+
+Arrow functions have no own `this`, so the `thisArg` is ignored. Only the arguments are used.
+
+```js
+const arrow = () => console.log(this);
+
+arrow.call({ name: "Ravi" });   // still the outer this, not { name: "Ravi" }
+```
+
+---
+
+## Polyfill of `bind` (Interview Question)
+
+```js
+Function.prototype.myBind = function (context, ...args1) {
+  const fn = this;
+
+  return function (...args2) {
+    return fn.apply(context, [...args1, ...args2]);
+  };
+};
+
+function greet(greeting, punctuation) {
+  console.log(`${greeting}, ${this.name}${punctuation}`);
+}
+
+const user = { name: "Ravi" };
+const hello = greet.myBind(user, "Hello");
+
+hello("!");   // Hello, Ravi!
+```
+
+---
+
+## Tricky Examples
+
+| Code | Result | Reason |
+|---|---|---|
+| `fn.call()` | `this` is global / `undefined` | No `thisArg` given |
+| `fn.apply(obj, 5)` | `TypeError` | Second argument must be an array-like or `undefined` |
+| `fn.apply(obj, null)` | Works, no arguments | `null` and `undefined` mean no arguments |
+| `fn.bind(obj)()` | Runs with `obj` | `bind` returns a function, so you must call it |
+| `fn.bind(obj)` | Nothing runs | Returns a function only |
+| `show.bind(a).bind(b)()` | Uses `a` | First bind wins |
+| `arrow.call(obj)` | Outer `this` | Arrow functions ignore `thisArg` |
+| `boundFn.name` | `"bound fn"` | `bind` adds the prefix `bound ` |
+
+---
+
+## Common Mistakes
+
+- Forgetting that `bind` returns a function and does **not** run it.
+- Passing arguments as an array to `call` (use `apply`) or as separate values to `apply`.
+- Expecting `call`, `apply`, or `bind` to change `this` in an arrow function.
+- Trying to re-bind an already bound function.
+- Using `bind` inside a render loop or in every call (creates a new function each time).
+- Passing a non-array value as the second argument of `apply`.
+
+---
+
+## Best Practices
+
+- Use `call` when you know the arguments one by one.
+- Use spread (`fn.call(obj, ...args)`) instead of `apply` in modern code.
+- Use `bind` once (in a constructor or at setup), not repeatedly in hot code.
+- Prefer arrow functions for simple callbacks that need the outer `this`.
+- Pass `null` as `thisArg` when the function does not use `this`.
+
+## Interview Line
+
+> "`call`, `apply`, and `bind` let me set `this` explicitly for a function. `call` runs the function immediately and takes arguments one by one, `apply` runs it immediately and takes arguments as an array, and `bind` does not run it but returns a new function with `this` permanently fixed, and it can also preset arguments. Arrow functions ignore all three, and a bound function cannot be re-bound."
+
+
+# What is Prototype in JavaScript?
+
+## Simple Definition
+A **prototype** is a **shared object** that other objects can borrow properties and methods from.
+
+Every object in JavaScript has a hidden link to another object. That linked object is its **prototype**. If an object does not have a property you ask for, JavaScript **checks its prototype** automatically.
+
+## Real-Life Example
+Think of a **recipe book in a family**.
+
+- Each person (object) has their own notes (own properties).
+- Everyone also shares **one common recipe book** (prototype).
+- If you don't have a recipe in your notes, you look in the shared book.
+- Nobody makes a separate copy of the book. Everyone uses the same one.
+
+```
+Your notes  ->  Shared recipe book  ->  (nothing more)
+```
+
+## First Example
+
+```js
+const arr = [1, 2, 3];
+
+arr.map(n => n * 2);                      // works
+console.log(arr.hasOwnProperty("map"));   // false
+```
+
+We never wrote `map` inside `arr`, yet it works. Why?
+
+`arr` does not have `map` itself. JavaScript finds it in `Array.prototype`, the shared object for all arrays.
+
+### Topics Covered
+
+1. Why Do We Need Prototypes?
+2. `prototype` vs `__proto__`
+3. Prototype Chain
+4. Constructor Function with Prototype
+5. What Happens When We Use `new`
+6. Own Property vs Inherited Property
+7. Property Shadowing
+8. Inheritance Using Prototypes
+9. Built-in Prototypes
+10. Prototype and Classes
+
+---
+
+## 1. Why Do We Need Prototypes?
+
+### Problem: Every object gets its own copy of the method
+
+```js
+function User(name) {
+  this.name = name;
+  this.greet = function () {
+    console.log("Hi " + this.name);
+  };
+}
+
+const u1 = new User("Ravi");
+const u2 = new User("Anu");
+
+console.log(u1.greet === u2.greet);   // false
+```
+
+`false` means `u1` and `u2` each have a **different copy** of `greet`.
+- 2 users = 2 copies
+- 10,000 users = 10,000 copies
+
+This wastes memory.
+
+### Solution: Keep the method in one shared place (prototype)
+
+```js
+function User(name) {
+  this.name = name;
+}
+
+User.prototype.greet = function () {
+  console.log("Hi " + this.name);
+};
+
+const u1 = new User("Ravi");
+const u2 = new User("Anu");
+
+u1.greet();                           // "Hi Ravi"
+u2.greet();                           // "Hi Anu"
+console.log(u1.greet === u2.greet);   // true
+```
+
+Now there is **only one** `greet` function and everyone shares it.
+
+### What prototypes solve
+
+| Problem | Solution |
+|---|---|
+| Same method copied into every object | One shared copy on the prototype |
+| Want to reuse code from another object | Inherit it through the prototype link |
+| Need inheritance in JavaScript | Objects are linked in a chain |
+| Arrays, strings, and so on need many methods | All stored once on shared prototypes |
+
+---
+
+## 2. `prototype` vs `__proto__`
+
+Beginners often mix these up. Remember this:
+
+| | `prototype` | `__proto__` |
+|---|---|---|
+| Belongs to | A **function** | An **object** |
+| Think of it as | The blueprint (shared recipe book) | The link that points to that book |
+| Used for | Storing shared methods | Looking up missing properties |
+
+```js
+function User(name) {
+  this.name = name;
+}
+
+const u = new User("Ravi");
+
+console.log(u.__proto__ === User.prototype);   // true
+```
+
+Read it as: *"The link of `u` points to the shared book of `User`."*
+
+**Tip:** `__proto__` is old style. In real code use:
+
+```js
+Object.getPrototypeOf(u);   // same result as u.__proto__
+```
+
+---
+
+## 3. Prototype Chain
+
+If a property is not found in the object, JavaScript checks its prototype. If it's not there, it checks that prototype's prototype, and so on until it reaches `null`. This path is the **prototype chain**.
+
+```
+object  ->  its prototype  ->  Object.prototype  ->  null
+```
+
+```js
+const grandParent = { a: 1 };
+
+const parent = Object.create(grandParent);   // parent's prototype = grandParent
+parent.b = 2;
+
+const child = Object.create(parent);         // child's prototype = parent
+child.c = 3;
+
+console.log(child.c);   // 3  (found in child)
+console.log(child.b);   // 2  (found in parent)
+console.log(child.a);   // 1  (found in grandParent)
+console.log(child.x);   // undefined (not found anywhere)
+```
+
+**Step by step for `child.a`:**
+1. Is `a` in `child`? No.
+2. Is `a` in `parent`? No.
+3. Is `a` in `grandParent`? Yes, return `1`.
+
+**Chain of an array:**
+
+```
+[1, 2, 3]  ->  Array.prototype  ->  Object.prototype  ->  null
+```
+
+---
+
+## 4. Constructor Function with Prototype
+
+A **constructor function** is a normal function used with `new` to create many similar objects.
+
+```js
+function Person(name, age) {
+  this.name = name;     // different for each person
+  this.age = age;
+}
+
+Person.prototype.sayHi = function () {   // same for everyone
+  console.log("Hi, I am " + this.name);
+};
+
+const p1 = new Person("Ravi", 25);
+const p2 = new Person("Anu", 22);
+
+p1.sayHi();   // "Hi, I am Ravi"
+p2.sayHi();   // "Hi, I am Anu"
+```
+
+**Easy rule:**
+- Data that is **different** for each object goes in the constructor (`this.name`).
+- Methods that are **same** for all objects go on the prototype.
+
+---
+
+## 5. What Happens When We Use `new`
+
+```js
+const p = new Person("Ravi", 25);
+```
+
+JavaScript does these 4 steps:
+
+1. Creates a new empty object `{}`.
+2. Links it to `Person.prototype`.
+3. Runs `Person` with `this` pointing to the new object.
+4. Returns the new object.
+
+---
+
+## 6. Own Property vs Inherited Property
+
+- **Own property:** stored directly inside the object.
+- **Inherited property:** comes from the prototype.
+
+```js
+function Person(name) {
+  this.name = name;
+}
+Person.prototype.sayHi = function () {};
+
+const p = new Person("Ravi");
+
+console.log(Object.hasOwn(p, "name"));    // true  (own)
+console.log(Object.hasOwn(p, "sayHi"));   // false (inherited)
+console.log("sayHi" in p);                // true  (own or inherited)
+```
+
+| Check | Meaning |
+|---|---|
+| `Object.hasOwn(obj, "x")` | Is `x` stored directly in this object? |
+| `"x" in obj` | Is `x` available anywhere in the chain? |
+| `Object.keys(obj)` | Only own properties |
+
+---
+
+## 7. Property Shadowing
+
+If the object has its **own** property with the same name as the prototype's, the object's own one is used.
+
+```js
+function Person() {}
+Person.prototype.type = "human";
+
+const p = new Person();
+console.log(p.type);   // "human" (from prototype)
+
+p.type = "robot";      // creates an own property
+console.log(p.type);   // "robot" (own property wins)
+
+delete p.type;
+console.log(p.type);   // "human" (back to the prototype value)
+```
+
+### Warning: arrays and objects on a prototype are shared
+
+```js
+function Team() {}
+Team.prototype.members = [];
+
+const t1 = new Team();
+const t2 = new Team();
+
+t1.members.push("Ravi");
+console.log(t2.members);   // ["Ravi"]  (surprise!)
+```
+
+`t1` and `t2` use the **same array**. Keep arrays and objects inside the constructor (`this.members = []`).
+
+---
+
+## 8. Inheritance Using Prototypes
+
+Inheritance means one object gets features from another.
+
+### 8.1 Using `Object.create()`
+
+```js
+const animal = {
+  eat() {
+    console.log(this.name + " is eating");
+  }
+};
+
+const dog = Object.create(animal);   // dog inherits from animal
+dog.name = "Bruno";
+
+dog.eat();   // "Bruno is eating"
+```
+
+### 8.2 Using constructor functions
+
+```js
+function Animal(name) {
+  this.name = name;
+}
+
+Animal.prototype.eat = function () {
+  console.log(this.name + " is eating");
+};
+
+function Dog(name, breed) {
+  Animal.call(this, name);   // copy Animal's own properties
+  this.breed = breed;
+}
+
+Dog.prototype = Object.create(Animal.prototype);   // link the chain
+Dog.prototype.constructor = Dog;                   // fix the constructor
+
+Dog.prototype.bark = function () {
+  console.log(this.name + " says Woof");
+};
+
+const d = new Dog("Bruno", "Labrador");
+
+d.eat();    // "Bruno is eating" (from Animal)
+d.bark();   // "Bruno says Woof" (from Dog)
+```
+
+**Chain:**
+
+```
+d  ->  Dog.prototype  ->  Animal.prototype  ->  Object.prototype  ->  null
+```
+
+**Do not write** `Dog.prototype = Animal.prototype`. Both would become the same object, so adding a method to `Dog` would also add it to `Animal`.
+
+---
+
+## 9. Built-in Prototypes
+
+Every built-in type has its own shared prototype.
+
+| Value | Gets methods from |
+|---|---|
+| `[]` | `Array.prototype` |
+| `"text"` | `String.prototype` |
+| `42` | `Number.prototype` |
+| `function () {}` | `Function.prototype` |
+| `{}` | `Object.prototype` |
+
+```js
+"hello".toUpperCase();   // from String.prototype
+[3, 1, 2].sort();        // from Array.prototype
+```
+
+This is why you can call `.map()`, `.toUpperCase()`, `.call()` without defining them.
+
+**Do not add your own methods to built-in prototypes** (like `Array.prototype`). It can break other code and future JavaScript features.
+
+---
+
+## 10. Prototype and Classes
+
+`class` is just a **cleaner way to write the same prototype system**.
+
+```js
+class User {
+  constructor(name) {
+    this.name = name;
+  }
+
+  greet() {                       // stored on User.prototype automatically
+    console.log("Hi " + this.name);
+  }
+}
+
+const u = new User("Ravi");
+
+console.log(Object.hasOwn(User.prototype, "greet"));       // true
+console.log(Object.getPrototypeOf(u) === User.prototype);  // true
+```
+
+| Feature | Constructor function | `class` |
+|---|---|---|
+| Methods go on | `Fn.prototype` (you write it) | `Class.prototype` (automatic) |
+| Inheritance | `Object.create` + `call` | `extends` and `super` |
+| Without `new` | Runs (usually a bug) | `TypeError` |
+| Syntax | Longer | Cleaner |
+
+---
+
+## Quick Cheat Sheet
+
+| Code | Meaning |
+|---|---|
+| `Fn.prototype` | Shared object for everything created by `new Fn()` |
+| `obj.__proto__` | Link from the object to its prototype (old style) |
+| `Object.getPrototypeOf(obj)` | Get the prototype (modern way) |
+| `Object.create(proto)` | Create an object that inherits from `proto` |
+| `obj instanceof Fn` | Is `Fn.prototype` in obj's chain? |
+| `Object.hasOwn(obj, key)` | Is the property own? |
+| `key in obj` | Own or inherited? |
+
+---
+
+## Practice Questions (Output Prediction)
+
+```js
+function Car() {}
+Car.prototype.wheels = 4;
+
+const c = new Car();
+console.log(c.wheels);                    // 4
+console.log(Object.hasOwn(c, "wheels"));  // false
+```
+
+```js
+const arr = [];
+console.log(Object.getPrototypeOf(arr) === Array.prototype);     // true
+console.log(Object.getPrototypeOf(Array.prototype) === Object.prototype);  // true
+console.log(Object.getPrototypeOf(Object.prototype));            // null
+```
+
+```js
+const arrow = () => {};
+console.log(arrow.prototype);   // undefined (arrow functions have no prototype)
+```
+
+---
+
+## Common Mistakes
+
+- Mixing up `prototype` (on functions) and `__proto__` (on objects).
+- Writing methods inside the constructor, which creates a copy for every object.
+- Putting arrays or objects on the prototype, so all instances share them.
+- Writing `Dog.prototype = Animal.prototype` instead of `Object.create(Animal.prototype)`.
+- Using an arrow function as a prototype method, which breaks `this`.
+- Using `for...in` and forgetting that it also loops through inherited properties.
+- Changing built-in prototypes like `Array.prototype`.
+
+---
+
+## Best Practices
+
+- Keep shared methods on the prototype (or use `class`).
+- Keep per-object data inside the constructor.
+- Use `Object.getPrototypeOf()` instead of `__proto__`.
+- Use `Object.hasOwn()` to check own properties.
+- Use `class extends` for inheritance in modern code.
+
+## Interview Line
+
+> "Every JavaScript object has a hidden link to another object called its prototype. If a property is not found on the object, JavaScript looks it up through the prototype chain until it finds it or reaches `null`. Prototypes save memory because shared methods are stored once and used by all objects, and they make inheritance possible. `prototype` is a property on functions, and objects created with `new` get linked to it through `__proto__`. ES6 classes are just cleaner syntax over the same prototype system."
+
+
+# What is a Constructor Function in JavaScript?
+
+## Simple Definition
+A **constructor function** is a normal function that is used with the `new` keyword to **create many similar objects**.
+
+By convention, its name starts with a **capital letter** (`Person`, `User`, `Car`) so that other developers know it should be called with `new`.
+
+## Real-Life Example
+Think of a **cookie cutter**.
+
+- The cutter (constructor function) is made once.
+- Every time you press it into dough (`new`), you get a new cookie (object).
+- All cookies have the same shape, but each can have different toppings (different values).
+
+## First Example
+
+```js
+function Person(name, age) {
+  this.name = name;
+  this.age = age;
+}
+
+const p1 = new Person("Ravi", 25);
+const p2 = new Person("Anu", 22);
+
+console.log(p1);   // Person { name: "Ravi", age: 25 }
+console.log(p2);   // Person { name: "Anu", age: 22 }
+```
+
+One function, many objects.
+
+### Topics Covered
+
+1. Why Do We Need Constructor Functions?
+2. How to Create and Use One
+3. What `new` Does (4 Steps)
+4. `this` Inside a Constructor
+5. Adding Methods (Inside vs Prototype)
+6. Forgetting `new`
+7. Return Values in a Constructor
+8. `instanceof` and `constructor` Property
+9. Built-in Constructors
+10. Constructor Function vs Class vs Factory Function
+
+---
+
+## 1. Why Do We Need Constructor Functions?
+
+### Problem: Creating similar objects by hand is repetitive
+
+```js
+const user1 = { name: "Ravi", age: 25, city: "Bengaluru" };
+const user2 = { name: "Anu", age: 22, city: "Chennai" };
+const user3 = { name: "Kiran", age: 28, city: "Delhi" };
+// ...and so on for 100 users
+```
+
+If you want to add a method or change the structure, you must edit every object.
+
+### Solution: Use a constructor function as a template
+
+```js
+function User(name, age, city) {
+  this.name = name;
+  this.age = age;
+  this.city = city;
+}
+
+const user1 = new User("Ravi", 25, "Bengaluru");
+const user2 = new User("Anu", 22, "Chennai");
+```
+
+| Problem | Solution |
+|---|---|
+| Repeating the same object structure | One template creates all objects |
+| Hard to change structure later | Change it in one place |
+| Objects have no common type | `instanceof` can check the type |
+| Need shared methods | Use `Constructor.prototype` |
+
+---
+
+## 2. How to Create and Use One
+
+**Rules:**
+
+- Write a normal function (not an arrow function).
+- Start the name with a capital letter.
+- Use `this` to set properties.
+- Call it with `new`.
+
+```js
+function Car(brand, color) {
+  this.brand = brand;
+  this.color = color;
+}
+
+const car1 = new Car("Toyota", "White");
+const car2 = new Car("Honda", "Black");
+
+console.log(car1.brand);   // "Toyota"
+console.log(car2.color);   // "Black"
+```
+
+**Important:** arrow functions **cannot** be constructors.
+
+```js
+const Bike = (brand) => { this.brand = brand; };
+new Bike("Hero");   // TypeError: Bike is not a constructor
+```
+
+---
+
+## 3. What `new` Does (4 Steps)
+
+```js
+const p = new Person("Ravi", 25);
+```
+
+1. Creates a new empty object `{}`.
+2. Links it to `Person.prototype`.
+3. Runs `Person` with `this` pointing to the new object.
+4. Returns the new object (automatically).
+
+**Manual version (for understanding):**
+
+```js
+function myNew(Constructor, ...args) {
+  const obj = Object.create(Constructor.prototype);   // steps 1 and 2
+  const result = Constructor.apply(obj, args);        // step 3
+  return result instanceof Object ? result : obj;     // step 4
+}
+
+const p = myNew(Person, "Ravi", 25);
+console.log(p.name);   // "Ravi"
+```
+
+---
+
+## 4. `this` Inside a Constructor
+
+Inside a constructor, `this` is the **new object being created**.
+
+```js
+function Person(name) {
+  this.name = name;
+  console.log(this);   // Person {} (the new empty object)
+}
+
+const p = new Person("Ravi");
+```
+
+Each `new` call creates a **separate** object, so `p1` and `p2` do not affect each other.
+
+```js
+const p1 = new Person("Ravi");
+const p2 = new Person("Anu");
+
+p1.name = "Changed";
+console.log(p2.name);   // "Anu" (unchanged)
+```
+
+---
+
+## 5. Adding Methods
+
+### Way 1: Inside the constructor (not recommended)
+
+```js
+function User(name) {
+  this.name = name;
+  this.greet = function () {
+    console.log("Hi " + this.name);
+  };
+}
+
+const u1 = new User("Ravi");
+const u2 = new User("Anu");
+
+console.log(u1.greet === u2.greet);   // false (separate copy for each object)
+```
+
+Every object gets its **own copy** of `greet`. This wastes memory.
+
+### Way 2: On the prototype (recommended)
+
+```js
+function User(name) {
+  this.name = name;
+}
+
+User.prototype.greet = function () {
+  console.log("Hi " + this.name);
+};
+
+const u1 = new User("Ravi");
+const u2 = new User("Anu");
+
+u1.greet();                           // "Hi Ravi"
+console.log(u1.greet === u2.greet);   // true (one shared copy)
+```
+
+**Easy rule:**
+- Data that is **different** for each object goes inside the constructor.
+- Methods that are **same** for all objects go on the prototype.
+
+---
+
+## 6. Forgetting `new`
+
+If you call a constructor without `new`, no new object is created and `this` is wrong.
+
+```js
+function Person(name) {
+  this.name = name;
+}
+
+const p = Person("Ravi");   // forgot new
+
+console.log(p);             // undefined
+console.log(window.name);   // "Ravi" (leaked to the global object in sloppy mode)
+```
+
+In strict mode, `this` is `undefined`, so you get a `TypeError`.
+
+**Safety check using `new.target`:**
+
+```js
+function Person(name) {
+  if (!new.target) {
+    return new Person(name);   // or throw an error
+  }
+  this.name = name;
+}
+
+console.log(Person("Ravi").name);   // "Ravi" (works even without new)
+```
+
+---
+
+## 7. Return Values in a Constructor
+
+| What the constructor returns | Result of `new` |
+|---|---|
+| Nothing | The new object (`this`) |
+| A primitive (number, string, and so on) | The new object (primitive is ignored) |
+| An object | That returned object (replaces `this`) |
+
+```js
+function A() {
+  this.x = 1;
+  return 100;          // ignored
+}
+console.log(new A());  // A { x: 1 }
+
+function B() {
+  this.x = 1;
+  return { y: 2 };     // replaces the new object
+}
+console.log(new B());  // { y: 2 }
+```
+
+---
+
+## 8. `instanceof` and the `constructor` Property
+
+```js
+function Person(name) {
+  this.name = name;
+}
+
+const p = new Person("Ravi");
+
+console.log(p instanceof Person);        // true
+console.log(p.constructor === Person);   // true
+console.log(p instanceof Object);        // true
+```
+
+- `instanceof` checks if `Person.prototype` is in the object's prototype chain.
+- `constructor` points back to the function that created the object.
+
+---
+
+## 9. Built-in Constructors
+
+JavaScript already has constructors for its own types.
+
+| Constructor | Creates |
+|---|---|
+| `Object()` | Object |
+| `Array()` | Array |
+| `Date()` | Date |
+| `Map()` / `Set()` | Map / Set |
+| `Promise()` | Promise |
+| `Error()` | Error |
+| `RegExp()` | Regular expression |
+
+```js
+const now = new Date();
+const set = new Set([1, 2, 2, 3]);
+const arr = new Array(3);   // [empty × 3]
+```
+
+**Avoid** `new String()`, `new Number()`, `new Boolean()`. They create objects, not primitives.
+
+```js
+console.log(typeof "hi");               // "string"
+console.log(typeof new String("hi"));   // "object"
+```
+
+---
+
+## 10. Constructor Function vs Class vs Factory Function
+
+```js
+// Constructor function
+function User(name) {
+  this.name = name;
+}
+User.prototype.greet = function () {
+  console.log("Hi " + this.name);
+};
+
+// Class (same system, cleaner syntax)
+class UserClass {
+  constructor(name) {
+    this.name = name;
+  }
+  greet() {
+    console.log("Hi " + this.name);
+  }
+}
+
+// Factory function (no new, no this)
+function createUser(name) {
+  return {
+    name,
+    greet() {
+      console.log("Hi " + name);
+    }
+  };
+}
+```
+
+| Feature | Constructor function | Class | Factory function |
+|---|---|---|---|
+| Called with | `new` | `new` | Normal call |
+| Uses `this` | Yes | Yes | Not required |
+| Shared methods | Manual (`prototype`) | Automatic | Copied per object |
+| Without `new` | Runs (bug) | `TypeError` | Works |
+| Inheritance | `Object.create` + `call` | `extends` | Composition |
+| Syntax | Older | Modern | Simple |
+
+---
+
+## Practice Questions (Output Prediction)
+
+```js
+function Dog(name) {
+  this.name = name;
+}
+
+const d = new Dog("Bruno");
+console.log(d.name);              // "Bruno"
+console.log(d instanceof Dog);    // true
+console.log(typeof Dog);          // "function"
+console.log(typeof d);            // "object"
+```
+
+```js
+function Test() {
+  this.a = 1;
+  return { b: 2 };
+}
+
+console.log(new Test().a);   // undefined
+console.log(new Test().b);   // 2
+```
+
+```js
+function Test() {
+  this.a = 1;
+  return 5;
+}
+
+console.log(new Test().a);   // 1
+```
+
+---
+
+## Common Mistakes
+
+- Forgetting `new` when calling a constructor.
+- Using an arrow function as a constructor.
+- Defining methods inside the constructor, creating a copy for every object.
+- Putting arrays or objects on the prototype, so all instances share them.
+- Returning an object from a constructor by accident, which replaces `this`.
+- Using lowercase names, which makes it unclear that `new` is needed.
+- Using `new String()` or `new Number()` instead of primitives.
+
+---
+
+## Best Practices
+
+- Start constructor names with a capital letter.
+- Always call them with `new`.
+- Put shared methods on the prototype.
+- Keep per-object data inside the constructor.
+- Prefer `class` in modern code (it is the same system with cleaner syntax).
+- Use `new.target` if you want to guard against a missing `new`.
+
+## Interview Line
+
+> "A constructor function is a normal function, usually named with a capital letter, that is called with `new` to create objects with the same structure. When called with `new`, JavaScript creates an empty object, links it to the function's `prototype`, runs the function with `this` set to that object, and returns it. Per-object data goes inside the constructor, and shared methods go on the prototype to save memory. Arrow functions cannot be constructors, and ES6 classes are cleaner syntax over the same mechanism."
+
+
+# What is a Class in JavaScript?
+
+## Simple Definition
+A **class** is a **template (blueprint)** used to create many objects that have the same properties and methods.
+
+The `class` keyword was introduced in **ES6 (ECMAScript 2015)**. It is **not a new system**. It is a cleaner way to write constructor functions and prototypes (called **syntactic sugar**).
+
+## Real-Life Example
+Think of a **house plan** drawn by an architect.
+
+- The plan (class) is created once.
+- From one plan you can build many houses (objects).
+- Every house has the same structure, but each can have a different color or owner (different values).
+
+## First Example
+
+```js
+class Person {
+  constructor(name, age) {
+    this.name = name;
+    this.age = age;
+  }
+
+  greet() {
+    console.log("Hi, I am " + this.name);
+  }
+}
+
+const p1 = new Person("Ravi", 25);
+const p2 = new Person("Anu", 22);
+
+p1.greet();   // "Hi, I am Ravi"
+p2.greet();   // "Hi, I am Anu"
+```
+
+### Topics Covered
+
+1. What is a Class
+2. Class Syntax
+3. Constructor Method
+4. Properties in a Class
+5. Methods in a Class
+6. Advantages of Class
+7. When Was Class Introduced
+8. Class vs Constructor Function
+9. Class Rules to Remember
+
+---
+
+## 1. Why Do We Need Classes?
+
+Before ES6, we wrote constructor functions and added methods to the prototype by hand.
+
+```js
+// Old way
+function Person(name, age) {
+  this.name = name;
+  this.age = age;
+}
+
+Person.prototype.greet = function () {
+  console.log("Hi, I am " + this.name);
+};
+```
+
+```js
+// New way (class)
+class Person {
+  constructor(name, age) {
+    this.name = name;
+    this.age = age;
+  }
+
+  greet() {
+    console.log("Hi, I am " + this.name);
+  }
+}
+```
+
+Both do the same work. The class version keeps everything **in one place** and is easier to read.
+
+---
+
+## 2. Class Syntax
+
+```js
+class ClassName {
+  constructor(parameters) {
+    // set properties here
+  }
+
+  methodName() {
+    // method code
+  }
+}
+
+const obj = new ClassName(values);
+```
+
+**Rules:**
+
+- Class name starts with a **capital letter** (convention).
+- Use the `new` keyword to create an object.
+- No commas between members (methods) inside a class.
+- No `function` keyword for methods.
+
+```js
+class Wrong {
+  a() {},    // SyntaxError: no commas allowed
+  b() {}
+}
+```
+
+**Class expression (also possible):**
+
+```js
+const Car = class {
+  constructor(brand) {
+    this.brand = brand;
+  }
+};
+
+const c = new Car("Toyota");
+```
+
+---
+
+## 3. Constructor Method
+
+### Definition
+The `constructor` is a **special method** that runs **automatically** when you create an object using `new`. It is used to **set up the initial values (properties)** of the object.
+
+```js
+class Car {
+  constructor(brand, color) {
+    this.brand = brand;    // runs once per new object
+    this.color = color;
+    console.log("Car created");
+  }
+}
+
+const c1 = new Car("Toyota", "White");   // "Car created"
+const c2 = new Car("Honda", "Black");    // "Car created"
+```
+
+### Rules of the constructor
+
+- The name must be exactly `constructor`.
+- A class can have **only one** constructor. More than one gives a `SyntaxError`.
+- It is **optional**. If you do not write one, JavaScript adds an empty one.
+- It is called automatically by `new`. You cannot call it by hand.
+- It returns the new object automatically (no `return` needed).
+- `this` inside it is the **new object**.
+
+```js
+class Empty {}                 // allowed, has a default constructor
+const e = new Empty();
+```
+
+### Constructor with default values
+
+```js
+class User {
+  constructor(name = "Guest", role = "viewer") {
+    this.name = name;
+    this.role = role;
+  }
+}
+
+console.log(new User());                  // User { name: "Guest", role: "viewer" }
+console.log(new User("Ravi", "admin"));   // User { name: "Ravi", role: "admin" }
+```
+
+### Constructor with validation
+
+```js
+class Account {
+  constructor(balance) {
+    if (balance < 0) {
+      throw new Error("Balance cannot be negative");
+    }
+    this.balance = balance;
+  }
+}
+
+new Account(500);    // works
+new Account(-10);    // Error: Balance cannot be negative
+```
+
+---
+
+## 4. Properties in a Class
+
+A **property** stores data of an object. There are three common ways to define them.
+
+### 4.1 Inside the constructor (classic way)
+
+```js
+class Person {
+  constructor(name, age) {
+    this.name = name;
+    this.age = age;
+  }
+}
+
+const p = new Person("Ravi", 25);
+console.log(p.name);   // "Ravi"
+```
+
+### 4.2 Class fields (modern way, ES2022)
+
+Write the property directly inside the class body, outside the constructor.
+
+```js
+class Person {
+  species = "Human";        // same default value for every object
+  isActive = true;
+
+  constructor(name) {
+    this.name = name;       // value passed by the user
+  }
+}
+
+const p = new Person("Ravi");
+console.log(p.species);     // "Human"
+console.log(p.name);        // "Ravi"
+```
+
+### 4.3 Private fields (using `#`)
+
+A name starting with `#` can be used **only inside the class**.
+
+```js
+class BankAccount {
+  #balance = 0;             // private
+
+  deposit(amount) {
+    this.#balance += amount;
+  }
+
+  getBalance() {
+    return this.#balance;
+  }
+}
+
+const acc = new BankAccount();
+acc.deposit(500);
+
+console.log(acc.getBalance());   // 500
+console.log(acc.#balance);       // SyntaxError (cannot access from outside)
+```
+
+### 4.4 Static properties
+
+Belong to the **class itself**, not to the objects.
+
+```js
+class Company {
+  static name = "ABC Tech";
+}
+
+console.log(Company.name);        // "ABC Tech"
+console.log(new Company().name);  // undefined
+```
+
+| Type | Syntax | Belongs to | Access |
+|---|---|---|---|
+| Instance property | `this.name = ...` | Each object | `obj.name` |
+| Class field | `name = ...` | Each object | `obj.name` |
+| Private field | `#name = ...` | Each object | Only inside the class |
+| Static property | `static name = ...` | The class | `ClassName.name` |
+
+---
+
+## 5. Methods in a Class
+
+A **method** is a function inside a class that defines what an object can **do**.
+
+### 5.1 Instance methods
+
+Written inside the class without the `function` keyword. They are stored once on `Class.prototype` and **shared** by all objects.
+
+```js
+class Calculator {
+  add(a, b) {
+    return a + b;
+  }
+
+  multiply(a, b) {
+    return a * b;
+  }
+}
+
+const calc = new Calculator();
+console.log(calc.add(2, 3));        // 5
+console.log(calc.multiply(2, 3));   // 6
+```
+
+### 5.2 Methods using `this`
+
+`this` gives access to the object's own properties.
+
+```js
+class Person {
+  constructor(name, age) {
+    this.name = name;
+    this.age = age;
+  }
+
+  introduce() {
+    return `${this.name} is ${this.age} years old`;
+  }
+
+  birthday() {
+    this.age++;
+  }
+}
+
+const p = new Person("Ravi", 25);
+p.birthday();
+console.log(p.introduce());   // "Ravi is 26 years old"
+```
+
+### 5.3 Static methods
+
+Called on the **class**, not on objects. Used for helper or utility functions.
+
+```js
+class MathHelper {
+  static square(n) {
+    return n * n;
+  }
+}
+
+console.log(MathHelper.square(5));    // 25
+// new MathHelper().square(5);        // TypeError
+```
+
+### 5.4 Getters and setters
+
+Let you read or write a value like a property, but with extra logic.
+
+```js
+class Person {
+  constructor(first, last) {
+    this.first = first;
+    this.last = last;
+  }
+
+  get fullName() {
+    return this.first + " " + this.last;
+  }
+
+  set fullName(value) {
+    [this.first, this.last] = value.split(" ");
+  }
+}
+
+const p = new Person("Ravi", "Kumar");
+console.log(p.fullName);     // "Ravi Kumar"  (no parentheses)
+
+p.fullName = "Anu Sharma";
+console.log(p.first);        // "Anu"
+```
+
+### 5.5 Private methods
+
+```js
+class User {
+  #hash(password) {
+    return "hashed_" + password;
+  }
+
+  save(password) {
+    console.log(this.#hash(password));
+  }
+}
+
+new User().save("1234");   // "hashed_1234"
+```
+
+### 5.6 Methods calling other methods
+
+```js
+class Counter {
+  count = 0;
+
+  increment() {
+    this.count++;
+    this.show();          // use this. to call another method
+  }
+
+  show() {
+    console.log(this.count);
+  }
+}
+
+const c = new Counter();
+c.increment();   // 1
+c.increment();   // 2
+```
+
+| Method type | Syntax | Called on | Use for |
+|---|---|---|---|
+| Instance method | `name() {}` | Object | Behavior of each object |
+| Static method | `static name() {}` | Class | Utility or helper functions |
+| Getter / setter | `get x() {}` / `set x(v) {}` | Object | Property with extra logic |
+| Private method | `#name() {}` | Inside the class only | Hidden internal logic |
+
+---
+
+## 6. Advantages of the `class` Keyword
+
+| Advantage | Explanation |
+|---|---|
+| **Cleaner syntax** | Everything is in one block, no manual `prototype` code. |
+| **Easy to read** | Looks like classes in Java, C#, and Python. Easy for developers from other languages. |
+| **Methods shared automatically** | Methods go on the prototype, which saves memory. |
+| **Easy inheritance** | `extends` and `super` replace long `Object.create` code. |
+| **Safer** | Calling a class without `new` throws a `TypeError`. |
+| **Strict mode by default** | Class code always runs in strict mode, so fewer silent bugs. |
+| **Built-in privacy** | Private fields and methods using `#`. |
+| **Static members** | Easy utility methods and shared data with `static`. |
+| **Getters and setters** | Control how properties are read and written. |
+| **Industry standard** | Used in React class components, Node.js, Angular, and TypeScript. |
+
+---
+
+## 7. When Was `class` Introduced?
+
+| Year | Version | What was added |
+|---|---|---|
+| 2015 | **ES6 (ES2015)** | `class`, `constructor`, `extends`, `super`, `static`, getters and setters |
+| 2022 | **ES2022** | Class fields, private fields and methods (`#`), static blocks |
+
+Before 2015, JavaScript had **no `class` keyword**. Developers used constructor functions and prototypes.
+
+---
+
+## 8. Class vs Constructor Function
+
+| Feature | Constructor function | `class` |
+|---|---|---|
+| Introduced | Always existed | ES6 (2015) |
+| Methods go on | `Fn.prototype` (written by you) | `Class.prototype` (automatic) |
+| Called without `new` | Runs (usually a bug) | `TypeError` |
+| Hoisting | Function is hoisted | Not usable before declaration (TDZ) |
+| Strict mode | Optional | Always |
+| Inheritance | `Object.create` + `call` | `extends` + `super` |
+| Methods enumerable | Yes (when added to prototype) | No |
+| Private members | Not supported | `#private` |
+| Under the hood | Prototype | Same prototype system |
+
+```js
+class User {}
+
+console.log(typeof User);   // "function" (a class is a special function)
+User();                     // TypeError: Class constructor User cannot be invoked without 'new'
+```
+
+---
+
+## 9. Class Rules to Remember
+
+**1. Classes are not hoisted like functions.**
+
+```js
+const p = new Person();   // ReferenceError (TDZ)
+
+class Person {}
+```
+
+**2. Class body is always in strict mode.**
+
+**3. A class must be called with `new`.**
+
+**4. Only one `constructor` per class.**
+
+**5. Methods are not separated by commas.**
+
+**6. Methods are shared (stored on the prototype).**
+
+```js
+class Person {
+  greet() {}
+}
+
+const a = new Person();
+const b = new Person();
+
+console.log(a.greet === b.greet);   // true (one shared copy)
+```
+
+**7. Methods lose `this` when passed as callbacks.**
+
+```js
+class User {
+  constructor(name) {
+    this.name = name;
+  }
+  show() {
+    console.log(this.name);
+  }
+}
+
+const u = new User("Ravi");
+const fn = u.show;
+fn();   // TypeError (this is undefined)
+```
+
+Fix: use an arrow function field or `bind`.
+
+```js
+class User {
+  name = "Ravi";
+
+  show = () => {
+    console.log(this.name);   // this is always the object
+  };
+}
+```
+
+---
+
+## Practice Questions (Output Prediction)
+
+```js
+class Dog {
+  constructor(name) {
+    this.name = name;
+  }
+  bark() {
+    return this.name + " says Woof";
+  }
+}
+
+const d = new Dog("Bruno");
+console.log(d.bark());           // "Bruno says Woof"
+console.log(typeof Dog);         // "function"
+console.log(d instanceof Dog);   // true
+```
+
+```js
+class A {
+  x = 10;
+  static y = 20;
+}
+
+console.log(new A().x);   // 10
+console.log(new A().y);   // undefined
+console.log(A.y);         // 20
+```
+
+```js
+class B {}
+console.log(Object.keys(B.prototype));   // [] (class methods are not enumerable)
+```
+
+---
+
+## Common Mistakes
+
+- Forgetting `new` when creating an object.
+- Adding commas between methods.
+- Writing two `constructor` methods.
+- Forgetting `this.` when using properties or calling other methods.
+- Using the class before it is declared.
+- Passing a method as a callback and losing `this`.
+- Trying to access a `#private` field from outside the class.
+- Calling a static method on an object instead of the class.
+
+---
+
+## Best Practices
+
+- Name classes with a capital letter.
+- Set the initial values in the `constructor`.
+- Use class fields for default values.
+- Use `#private` for data that should not be changed from outside.
+- Use `static` for helper methods that do not need object data.
+- Use getters and setters when you need validation.
+- Use arrow function fields when a method is used as a callback.
+
+## Interview Line
+
+> "A class is a blueprint for creating objects, introduced in ES6 (2015) as cleaner syntax over constructor functions and prototypes. The `constructor` is a special method that runs automatically with `new` and sets the initial properties. Properties can be defined in the constructor or as class fields, and methods are written inside the class body and stored once on the prototype so all objects share them. Classes must be called with `new`, always run in strict mode, and support `static`, private `#` members, and getters and setters."
+
+
+
+# What is OOP (Object-Oriented Programming)?
+
+## Simple Definition
+**OOP** is a way of writing programs by organizing code into **objects**. Each object keeps its **data (properties)** and the **actions on that data (methods)** together in one place.
+
+Instead of many separate variables and functions, you create objects that represent real-world things such as a `User`, `Car`, or `BankAccount`.
+
+## Real-Life Example
+Think of a **car**.
+
+- It has **data**: brand, color, speed, fuel level (properties).
+- It has **actions**: start, accelerate, brake (methods).
+- You drive it using the steering wheel and pedals. You do not need to know how the engine works inside.
+
+OOP models code in the same way. Data and actions live together inside one object.
+
+## First Example
+
+```js
+class Car {
+  constructor(brand) {
+    this.brand = brand;
+    this.speed = 0;
+  }
+
+  accelerate() {
+    this.speed += 10;
+  }
+
+  show() {
+    console.log(`${this.brand} is running at ${this.speed} km/h`);
+  }
+}
+
+const car = new Car("Toyota");
+car.accelerate();
+car.show();   // "Toyota is running at 10 km/h"
+```
+
+### Topics Covered
+
+1. What is OOP
+2. Why Do We Need OOP (the problem)
+3. What Problems OOP Solved
+4. Core Concepts: Class and Object
+5. The 4 Pillars of OOP
+6. Procedural vs OOP
+7. Advantages of OOP
+8. Disadvantages of OOP
+9. OOP in JavaScript
+
+---
+
+## 1. Why Do We Need OOP?
+
+### The problem: code without structure becomes messy
+
+In small programs, loose variables and functions are fine. In large programs they quickly become hard to manage.
+
+```js
+// Procedural style: data and functions are separate
+let user1Name = "Ravi";
+let user1Balance = 1000;
+
+let user2Name = "Anu";
+let user2Balance = 500;
+
+function deposit(balance, amount) {
+  return balance + amount;
+}
+
+user1Balance = deposit(user1Balance, 200);
+user2Balance = deposit(user2Balance, 100);
+```
+
+Problems:
+
+- For 1000 users you need 2000 variables.
+- Any function can change any variable, even by mistake.
+- The functions are not clearly connected to the data they belong to.
+- Changing one part can break another part.
+- Hard to reuse and hard to understand.
+
+### The solution: group data and behavior into objects
+
+```js
+class Account {
+  constructor(name, balance) {
+    this.name = name;
+    this.balance = balance;
+  }
+
+  deposit(amount) {
+    this.balance += amount;
+  }
+}
+
+const user1 = new Account("Ravi", 1000);
+const user2 = new Account("Anu", 500);
+
+user1.deposit(200);
+user2.deposit(100);
+```
+
+Now each account carries its own data and its own actions. Adding 1000 users only needs 1000 `new` calls.
+
+---
+
+## 2. What Problems OOP Solved
+
+| Problem | How OOP solves it |
+|---|---|
+| Code is scattered and unorganized | Group related data and functions in one object |
+| Same code repeated again and again | Reuse through classes and inheritance |
+| Data can be changed by any part of the program | Hide data inside objects (encapsulation) |
+| Hard to understand large programs | Model real-world things with objects |
+| Changing one thing breaks others | Each object manages itself, so changes stay local |
+| Hard to extend with new features | Add new classes without rewriting old ones |
+| Complex details overwhelm the user of the code | Show only what is needed (abstraction) |
+| Different types need the same action in different ways | One method name, many behaviors (polymorphism) |
+
+---
+
+## 3. Core Concepts: Class and Object
+
+| Term | Meaning | Example |
+|---|---|---|
+| **Class** | Blueprint or template | `class Car {}` |
+| **Object** | A real item created from the class (also called an instance) | `const c = new Car()` |
+| **Property** | Data stored in the object | `brand`, `speed` |
+| **Method** | Function inside the object | `accelerate()` |
+| **Constructor** | Special method that sets the initial data | `constructor(brand) {}` |
+
+```js
+class Student {
+  constructor(name, marks) {
+    this.name = name;      // property
+    this.marks = marks;
+  }
+
+  isPass() {               // method
+    return this.marks >= 35;
+  }
+}
+
+const s1 = new Student("Ravi", 80);   // object
+const s2 = new Student("Anu", 30);    // another object
+
+console.log(s1.isPass());   // true
+console.log(s2.isPass());   // false
+```
+
+---
+
+## 4. The 4 Pillars of OOP
+
+OOP is built on four main ideas.
+
+| Pillar | One-line meaning | Real-life example |
+|---|---|---|
+| **Encapsulation** | Keep data and methods together, and protect the data | A medicine capsule hides what is inside |
+| **Abstraction** | Show only what is needed, hide the complex details | Pressing a button on a TV remote |
+| **Inheritance** | A child class reuses the features of a parent class | A child inherits features from parents |
+| **Polymorphism** | Same method name, different behavior | `speak()` for a dog and a cat |
+
+### 4.1 Encapsulation (preview)
+
+Bundle data with the methods that use it, and control access to that data.
+
+```js
+class Account {
+  #balance = 0;              // private, hidden from outside
+
+  deposit(amount) {
+    this.#balance += amount;
+  }
+
+  getBalance() {
+    return this.#balance;
+  }
+}
+```
+
+### 4.2 Abstraction (preview)
+
+Hide complex steps behind a simple method.
+
+```js
+class CoffeeMachine {
+  makeCoffee() {
+    this.#boilWater();
+    this.#addCoffee();
+    console.log("Coffee ready");
+  }
+
+  #boilWater() {}
+  #addCoffee() {}
+}
+
+new CoffeeMachine().makeCoffee();   // the user just presses one button
+```
+
+### 4.3 Inheritance (preview)
+
+A child class gets the properties and methods of a parent class.
+
+```js
+class Animal {
+  eat() {
+    console.log("Eating");
+  }
+}
+
+class Dog extends Animal {
+  bark() {
+    console.log("Woof");
+  }
+}
+
+const d = new Dog();
+d.eat();    // inherited from Animal
+d.bark();
+```
+
+### 4.4 Polymorphism (preview)
+
+Different classes use the same method name with different behavior.
+
+```js
+class Dog {
+  speak() { console.log("Woof"); }
+}
+
+class Cat {
+  speak() { console.log("Meow"); }
+}
+
+[new Dog(), new Cat()].forEach(pet => pet.speak());   // Woof, Meow
+```
+
+Each pillar has its own detailed section next.
+
+---
+
+## 5. Procedural vs OOP
+
+| Feature | Procedural | OOP |
+|---|---|---|
+| Main building block | Functions | Objects and classes |
+| Data and functions | Separate | Together inside objects |
+| Data safety | Low (data is usually open) | High (data can be hidden) |
+| Code reuse | Copy functions or call them | Inheritance and composition |
+| Best for | Small scripts and simple tasks | Large and growing applications |
+| Real-world modeling | Hard | Natural |
+| Example languages | C, early Pascal | Java, C#, Python, JavaScript |
+
+---
+
+## 6. Advantages of OOP
+
+| Advantage | Explanation |
+|---|---|
+| **Organized code** | Related data and logic are in one place |
+| **Reusability** | Write once, reuse with inheritance |
+| **Security** | Private data cannot be changed from outside by mistake |
+| **Easy maintenance** | Fix or update one class without touching the rest |
+| **Scalability** | Add new features by adding new classes |
+| **Real-world modeling** | Code looks like the problem it solves |
+| **Team work** | Different people can work on different classes |
+| **Easy debugging** | Problems are limited to specific objects |
+
+---
+
+## 7. Disadvantages of OOP
+
+- Takes more time to learn and plan.
+- Can be too much for very small programs.
+- More code and more files than simple functions.
+- Deep inheritance chains can become confusing.
+- Objects use more memory than plain functions and data.
+
+---
+
+## 8. OOP in JavaScript
+
+JavaScript supports OOP in a special way.
+
+| Point | Detail |
+|---|---|
+| Based on | **Prototypes**, not classical classes |
+| `class` keyword | Added in ES6 (2015) as cleaner syntax over prototypes |
+| Objects | Can be created without classes (`{}`, `Object.create`) |
+| Inheritance | Through the prototype chain (`extends` uses it internally) |
+| Privacy | `#private` fields (ES2022) |
+| Style | Multi-paradigm: supports OOP, functional, and procedural styles |
+
+```js
+// Three ways to create objects in JavaScript
+const obj = { name: "Ravi" };                // object literal
+
+function Person(name) { this.name = name; }  // constructor function
+const p = new Person("Ravi");
+
+class User { constructor(name) { this.name = name; } }  // class
+const u = new User("Ravi");
+```
+
+---
+
+## Where OOP Is Used in Real Projects
+
+- Banking and payment systems (`Account`, `Transaction`)
+- E-commerce (`Product`, `Cart`, `Order`)
+- Games (`Player`, `Enemy`, `Weapon`)
+- UI frameworks (React class components, Angular components)
+- Backend services (`UserService`, `Database`)
+
+---
+
+## Practice Questions (Output Prediction)
+
+```js
+class Counter {
+  count = 0;
+
+  increment() {
+    this.count++;
+    return this;
+  }
+}
+
+const c = new Counter();
+c.increment().increment();
+console.log(c.count);   // 2
+```
+
+```js
+class A {
+  hello() { return "A"; }
+}
+
+class B extends A {}
+
+console.log(new B().hello());   // "A" (inherited)
+```
+
+---
+
+## Common Mistakes
+
+- Thinking OOP means only using the `class` keyword.
+- Making a class for everything, even simple tasks.
+- Making classes too big, with many unrelated jobs.
+- Leaving all data public instead of hiding it.
+- Building very deep inheritance chains.
+- Confusing a class (blueprint) with an object (real item).
+
+---
+
+## Best Practices
+
+- Give each class **one clear responsibility**.
+- Name classes with nouns (`User`, `Order`) and methods with verbs (`save`, `calculate`).
+- Keep data private unless it must be shared.
+- Prefer small, simple classes.
+- Use inheritance only for a true "is-a" relationship (`Dog` is an `Animal`).
+
+## Interview Line
+
+> "OOP, or Object-Oriented Programming, is a style of programming that organizes code into objects that combine data and the methods that work on that data. It solves the problems of scattered code, repetition, unprotected data, and hard-to-maintain large programs. It is built on four pillars: encapsulation, abstraction, inheritance, and polymorphism. In JavaScript, OOP is built on prototypes, and the `class` keyword introduced in ES6 gives a cleaner syntax for it."
